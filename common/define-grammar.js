@@ -130,6 +130,14 @@ module.exports = function defineGrammar(dialect) {
         $._jsx_start_opening_element,
       ]),
 
+    extras: ($, previous) => [
+      $.comment,
+      $.whitespace_inline,
+      $.whitespace_block,
+      // Keep html_comment from JavaScript grammar if present
+      ...previous.filter(r => r.name === 'html_comment'),
+    ],
+
     rules: {
       public_field_definition: $ => seq(
         repeat(field('decorator', $.decorator)),
@@ -1094,6 +1102,10 @@ module.exports = function defineGrammar(dialect) {
         'readonly',
         previous,
       ),
+
+      whitespace_inline: $ => /[ \t]+/,
+
+      whitespace_block: $ => /\s*?(\r\n|\r|\n)+/,
     },
   });
 };

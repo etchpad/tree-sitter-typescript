@@ -4426,7 +4426,6 @@
   {
     "type": "program",
     "named": true,
-    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
@@ -6075,11 +6074,11 @@
   },
   {
     "type": "number",
-    "named": true
+    "named": false
   },
   {
     "type": "number",
-    "named": false
+    "named": true
   },
   {
     "type": "object",
@@ -6240,6 +6239,14 @@
   {
     "type": "while",
     "named": false
+  },
+  {
+    "type": "whitespace_block",
+    "named": true
+  },
+  {
+    "type": "whitespace_inline",
+    "named": true
   },
   {
     "type": "with",

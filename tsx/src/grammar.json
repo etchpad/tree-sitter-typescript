@@ -1,7 +1,5 @@
 {
-  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "tsx",
-  "inherits": "javascript",
   "word": "identifier",
   "rules": {
     "program": {
@@ -11076,6 +11074,14 @@
       },
       "named": true,
       "value": "type_identifier"
+    },
+    "whitespace_inline": {
+      "type": "PATTERN",
+      "value": "[ \\t]+"
+    },
+    "whitespace_block": {
+      "type": "PATTERN",
+      "value": "\\s*?(\\r\\n|\\r|\\n)+"
     }
   },
   "extras": [
@@ -11085,11 +11091,15 @@
     },
     {
       "type": "SYMBOL",
-      "name": "html_comment"
+      "name": "whitespace_inline"
     },
     {
-      "type": "PATTERN",
-      "value": "[\\s\\p{Zs}\\uFEFF\\u2028\\u2029\\u2060\\u200B]"
+      "type": "SYMBOL",
+      "name": "whitespace_block"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "html_comment"
     }
   ],
   "conflicts": [
@@ -11972,3 +11982,4 @@
     "primary_type"
   ]
 }
+
