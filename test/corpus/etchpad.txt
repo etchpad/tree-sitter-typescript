@@ -1,0 +1,448 @@
+================================================================================
+Variance of a type parameter
+================================================================================
+
+export interface A<in out T, out O = unknown, in I = never> { a: T }
+class B<out> { }
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (export_statement
+    (whitespace_inline)
+    (interface_declaration
+      (whitespace_inline)
+      (type_identifier)
+      (type_parameters
+        (type_parameter
+          (whitespace_inline)
+          (whitespace_inline)
+          (type_identifier))
+        (whitespace_inline)
+        (type_parameter
+          (whitespace_inline)
+          (type_identifier)
+          (whitespace_inline)
+          (default_type
+            (whitespace_inline)
+            (predefined_type)))
+        (whitespace_inline)
+        (type_parameter
+          (whitespace_inline)
+          (type_identifier)
+          (whitespace_inline)
+          (default_type
+            (whitespace_inline)
+            (predefined_type))))
+      (whitespace_inline)
+      (interface_body
+        (whitespace_inline)
+        (property_signature
+          (property_identifier)
+          (type_annotation
+            (whitespace_inline)
+            (type_identifier)))
+        (whitespace_inline))))
+  (whitespace_block)
+  (class_declaration
+    (whitespace_inline)
+    (type_identifier)
+    (type_parameters
+      (type_parameter
+        (type_identifier)))
+    (whitespace_inline)
+    (class_body
+      (whitespace_inline)))
+  (whitespace_block))
+
+================================================================================
+An import type with arguments, in a list and in parentheses
+================================================================================
+
+let a: import('./x').Foo<string>[];
+let b: (import('./x').Foo | import('y').a.B)[];
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (lexical_declaration
+    (whitespace_inline)
+    (variable_declarator
+      (identifier)
+      (type_annotation
+        (whitespace_inline)
+        (array_type
+          (generic_type
+            (member_expression
+              (call_expression
+                (import)
+                (arguments
+                  (string
+                    (string_fragment))))
+              (property_identifier))
+            (type_arguments
+              (predefined_type)))))))
+  (whitespace_block)
+  (lexical_declaration
+    (whitespace_inline)
+    (variable_declarator
+      (identifier)
+      (type_annotation
+        (whitespace_inline)
+        (array_type
+          (parenthesized_type
+            (union_type
+              (member_expression
+                (call_expression
+                  (import)
+                  (arguments
+                    (string
+                      (string_fragment))))
+                (property_identifier))
+              (whitespace_inline)
+              (whitespace_inline)
+              (member_expression
+                (member_expression
+                  (call_expression
+                    (import)
+                    (arguments
+                      (string
+                        (string_fragment))))
+                  (property_identifier))
+                (property_identifier))))))))
+  (whitespace_block))
+
+================================================================================
+A generic call signature after a member with no semicolon
+================================================================================
+
+interface C {
+  (x: number): string
+  <T>(x: T): T
+  foo: Foo
+  <T>(z: T): void
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (interface_declaration
+    (whitespace_inline)
+    (type_identifier)
+    (whitespace_inline)
+    (interface_body
+      (whitespace_block)
+      (whitespace_inline)
+      (call_signature
+        (formal_parameters
+          (required_parameter
+            (identifier)
+            (type_annotation
+              (whitespace_inline)
+              (predefined_type))))
+        (type_annotation
+          (whitespace_inline)
+          (predefined_type)))
+      (whitespace_block)
+      (whitespace_inline)
+      (call_signature
+        (type_parameters
+          (type_parameter
+            (type_identifier)))
+        (formal_parameters
+          (required_parameter
+            (identifier)
+            (type_annotation
+              (whitespace_inline)
+              (type_identifier))))
+        (type_annotation
+          (whitespace_inline)
+          (type_identifier)))
+      (whitespace_block)
+      (whitespace_inline)
+      (property_signature
+        (property_identifier)
+        (type_annotation
+          (whitespace_inline)
+          (type_identifier)))
+      (whitespace_block)
+      (whitespace_inline)
+      (call_signature
+        (type_parameters
+          (type_parameter
+            (type_identifier)))
+        (formal_parameters
+          (required_parameter
+            (identifier)
+            (type_annotation
+              (whitespace_inline)
+              (type_identifier))))
+        (type_annotation
+          (whitespace_inline)
+          (predefined_type)))
+      (whitespace_block)))
+  (whitespace_block))
+
+================================================================================
+A default export that is only a signature
+================================================================================
+
+export default function (): {
+  a: string
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (export_statement
+    (whitespace_inline)
+    (whitespace_inline)
+    (function_signature
+      (whitespace_inline)
+      (formal_parameters)
+      (type_annotation
+        (whitespace_inline)
+        (object_type
+          (whitespace_block)
+          (whitespace_inline)
+          (property_signature
+            (property_identifier)
+            (type_annotation
+              (whitespace_inline)
+              (predefined_type)))
+          (whitespace_block)))))
+  (whitespace_block))
+
+================================================================================
+A pattern that can be left out
+================================================================================
+
+type D = ({ a }?: { a: boolean }) => void;
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (type_alias_declaration
+    (whitespace_inline)
+    (type_identifier)
+    (whitespace_inline)
+    (whitespace_inline)
+    (function_type
+      (formal_parameters
+        (optional_parameter
+          (object_pattern
+            (whitespace_inline)
+            (shorthand_property_identifier_pattern)
+            (whitespace_inline))
+          (type_annotation
+            (whitespace_inline)
+            (object_type
+              (whitespace_inline)
+              (property_signature
+                (property_identifier)
+                (type_annotation
+                  (whitespace_inline)
+                  (predefined_type)))
+              (whitespace_inline)))))
+      (whitespace_inline)
+      (whitespace_inline)
+      (predefined_type)))
+  (whitespace_block))
+
+================================================================================
+A comparison with a negative number among arguments
+================================================================================
+
+f(a.b < -1, `at ${c}`);
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (binary_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (whitespace_inline)
+          (whitespace_inline)
+          (unary_expression
+            (number)))
+        (whitespace_inline)
+        (template_string
+          (string_fragment)
+          (template_substitution
+            (identifier))))))
+  (whitespace_block))
+
+================================================================================
+A parameter called any
+================================================================================
+
+declare const h: { inject: (any) => void }
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (ambient_declaration
+    (whitespace_inline)
+    (lexical_declaration
+      (whitespace_inline)
+      (variable_declarator
+        (identifier)
+        (type_annotation
+          (whitespace_inline)
+          (object_type
+            (whitespace_inline)
+            (property_signature
+              (property_identifier)
+              (type_annotation
+                (whitespace_inline)
+                (function_type
+                  (formal_parameters
+                    (required_parameter
+                      (identifier)))
+                  (whitespace_inline)
+                  (whitespace_inline)
+                  (predefined_type))))
+            (whitespace_inline))))))
+  (whitespace_block))
+
+================================================================================
+Exporting every type
+================================================================================
+
+export type * from './a';
+export type * as B from './b';
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (export_statement
+    (whitespace_inline)
+    (whitespace_inline)
+    (whitespace_inline)
+    (whitespace_inline)
+    (string
+      (string_fragment)))
+  (whitespace_block)
+  (export_statement
+    (whitespace_inline)
+    (whitespace_inline)
+    (namespace_export
+      (whitespace_inline)
+      (whitespace_inline)
+      (identifier))
+    (whitespace_inline)
+    (whitespace_inline)
+    (string
+      (string_fragment)))
+  (whitespace_block))
+
+================================================================================
+A global augmentation inside a module
+================================================================================
+
+declare module 'x' {
+  global { var a: number; }
+}
+global.b = 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (ambient_declaration
+    (whitespace_inline)
+    (module
+      (whitespace_inline)
+      (string
+        (string_fragment))
+      (whitespace_inline)
+      (statement_block
+        (whitespace_block)
+        (whitespace_inline)
+        (ambient_declaration
+          (whitespace_inline)
+          (statement_block
+            (whitespace_inline)
+            (variable_declaration
+              (whitespace_inline)
+              (variable_declarator
+                (identifier)
+                (type_annotation
+                  (whitespace_inline)
+                  (predefined_type))))
+            (whitespace_inline)))
+        (whitespace_block))))
+  (whitespace_block)
+  (expression_statement
+    (assignment_expression
+      (member_expression
+        (identifier)
+        (property_identifier))
+      (whitespace_inline)
+      (whitespace_inline)
+      (number)))
+  (whitespace_block))
+
+================================================================================
+Exporting a function that is only a signature
+================================================================================
+
+export = function build(input: A): B;
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (export_statement
+    (whitespace_inline)
+    (whitespace_inline)
+    (function_signature
+      (whitespace_inline)
+      (identifier)
+      (formal_parameters
+        (required_parameter
+          (identifier)
+          (type_annotation
+            (whitespace_inline)
+            (type_identifier))))
+      (type_annotation
+        (whitespace_inline)
+        (type_identifier))))
+  (whitespace_block))
+
+================================================================================
+Escapes in a template literal type
+================================================================================
+
+type A = `a \`${B}\` c`;
+
+--------------------------------------------------------------------------------
+
+(program
+  (whitespace_block)
+  (type_alias_declaration
+    (whitespace_inline)
+    (type_identifier)
+    (whitespace_inline)
+    (whitespace_inline)
+    (template_literal_type
+      (string_fragment)
+      (escape_sequence)
+      (template_type
+        (type_identifier))
+      (escape_sequence)
+      (string_fragment)))
+  (whitespace_block))

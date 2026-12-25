@@ -276,6 +276,10 @@
         "named": true
       },
       {
+        "type": "call_expression",
+        "named": true
+      },
+      {
         "type": "conditional_type",
         "named": true
       },
@@ -309,6 +313,10 @@
       },
       {
         "type": "lookup_type",
+        "named": true
+      },
+      {
+        "type": "member_expression",
         "named": true
       },
       {
@@ -357,6 +365,10 @@
     "type": "statement",
     "named": true,
     "subtypes": [
+      {
+        "type": "ambient_declaration",
+        "named": true
+      },
       {
         "type": "break_statement",
         "named": true
@@ -444,10 +456,6 @@
     "named": true,
     "subtypes": [
       {
-        "type": "call_expression",
-        "named": true
-      },
-      {
         "type": "constructor_type",
         "named": true
       },
@@ -457,10 +465,6 @@
       },
       {
         "type": "infer_type",
-        "named": true
-      },
-      {
-        "type": "member_expression",
         "named": true
       },
       {
@@ -2016,6 +2020,10 @@
           "named": true
         },
         {
+          "type": "function_signature",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -2467,7 +2475,7 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -2695,6 +2703,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "member_expression",
+            "named": true
+          },
           {
             "type": "nested_type_identifier",
             "named": true
@@ -5005,6 +5017,10 @@
       "required": false,
       "types": [
         {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
           "type": "string_fragment",
           "named": true
         },
@@ -6086,6 +6102,10 @@
   },
   {
     "type": "of",
+    "named": false
+  },
+  {
+    "type": "out",
     "named": false
   },
   {

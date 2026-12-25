@@ -98,6 +98,15 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             if (lexer->lookahead == ':') {
                 return valid_symbols[LOGICAL_OR]; // Don't return false if we're in a ternary by checking if || is valid
             }
+            if (lexer->lookahead == '?') {
+                // The same of a pattern that can be left out: ({a}?: {a: number}) => number
+                do {
+                    skip(lexer);
+                } while (iswspace(lexer->lookahead));
+                if (lexer->lookahead == ':' || lexer->lookahead == ',' || lexer->lookahead == ')') {
+                    return valid_symbols[LOGICAL_OR];
+                }
+            }
             return true;
         }
         if (!iswspace(lexer->lookahead)) {
@@ -123,7 +132,6 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         case '*':
         case '%':
         case '>':
-        case '<':
         case '=':
         case '?':
         case '^':
@@ -139,11 +147,13 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             }
             break;
 
-            // Don't insert a semicolon before a '[' or '(', unless we're parsing
+            // Don't insert a semicolon before a '[', '(' or '<', unless we're parsing
             // a type. Detect whether we're parsing a type or an expression using
-            // the validity of a binary operator token.
+            // the validity of a binary operator token. A type's arguments start on
+            // the line its name is on, so a '<' that starts a line starts a member.
         case '(':
         case '[':
+        case '<':
             if (valid_symbols[LOGICAL_OR]) {
                 return false;
             }
